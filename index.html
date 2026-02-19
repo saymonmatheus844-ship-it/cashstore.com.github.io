@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>CASH STORE • Sensi Ultra</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#070707;
+  --card:#0e0e0e;
+  --white:#eaeaea;
+  --border:#1f1f1f;
+  --neon:#00ffcc;
+}
+
+*{
+  box-sizing:border-box;
+  font-family: 'Courier New', monospace;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.container{
+  width:100%;
+  max-width:430px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:24px;
+  box-shadow:0 0 60px rgba(0,255,204,0.08);
+}
+
+h1,h2{
+  text-align:center;
+  letter-spacing:2px;
+}
+
+.hidden{display:none}
+
+input,select,button{
+  width:100%;
+  margin-top:10px;
+  padding:12px;
+  background:#000;
+  color:var(--white);
+  border:1px solid var(--border);
+  border-radius:8px;
+}
+
+button{
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  background:var(--neon);
+  color:#000;
+}
+
+.label{
+  margin-top:14px;
+  font-size:12px;
+  color:#aaa;
+}
+
+.hacker-title{
+  text-align:center;
+  color:var(--neon);
+  text-shadow:0 0 8px var(--neon);
+  animation:flicker 1.5s infinite;
+}
+
+@keyframes flicker{
+  0%{opacity:1}
+  50%{opacity:.6}
+  100%{opacity:1}
+}
+
+/* BANNER HACKER */
+.banner{
+  margin:15px 0;
+  height:90px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0,255,204,0.15) 0px,
+      rgba(0,255,204,0.15) 1px,
+      transparent 2px,
+      transparent 6px
+    );
+  animation:scan 1.2s linear infinite;
+  box-shadow:0 0 25px rgba(0,255,204,0.25) inset;
+}
+
+@keyframes scan{
+  from{background-position:0 0}
+  to{background-position:0 40px}
+}
+
+.result{
+  margin-top:15px;
+  padding:16px;
+  background:#000;
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:#0f0;
+  text-shadow:0 0 6px #0f0;
+  animation:glitch .2s infinite;
+  white-space:pre-line;
+}
+
+@keyframes glitch{
+  0%{transform:translate(0)}
+  25%{transform:translate(1px,-1px)}
+  50%{transform:translate(-1px,1px)}
+  75%{transform:translate(1px,1px)}
+  100%{transform:translate(0)}
+}
+
+.footer{
+  margin-top:14px;
+  text-align:center;
+  font-size:11px;
+  color:#666;
+}
+
+.loader{
+  margin: 10px auto;
+  border: 3px solid #111;
+  border-top: 3px solid var(--neon);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+  display:none;
+}
+
+@keyframes spin{
+  0%{transform:rotate(0deg);}
+  100%{transform:rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- LOGIN -->
+<div id="login">
+  <h1>CASH STORE</h1>
+  <p style="text-align:center;font-size:12px;color:#777">
+    Sensi Balanceada • Sistema Seguro
+  </p>
+
+  <!-- CAMPO AGORA É PASSWORD -->
+  <input id="keyInput" type="password" placeholder="Digite sua KEY">
+  <button onclick="verificarKey()">Acessar</button>
+</div>
+
+<!-- SISTEMA -->
+<div id="system" class="hidden">
+  <h2 class="hacker-title">CASH STORE SENSI ULTRA</h2>
+
+  <!-- BANNER HACKER -->
+  <div class="banner"></div>
+
+  <div class="label">Modelo do celular</div>
+  <input id="modelo" placeholder="Ex: iPhone 13, A12, Redmi Note 13">
+
+  <div class="label">Modo de jogo</div>
+  <select id="dedos">
+    <option>1 Dedo</option>
+    <option>2 Dedos</option>
+    <option>3 Dedos</option>
+    <option>4 Dedos</option>
+  </select>
+
+  <div class="label">Ajuste de HS</div>
+  <select id="hs">
+    <option>HS Pescoço</option>
+    <option>HS Peito</option>
+    <option>HS Full Vermelho</option>
+  </select>
+
+  <button onclick="gerarSensi()">Gerar Sensi</button>
+  <div class="loader" id="loader"></div>
+  <div id="resultado" class="result hidden"></div>
+</div>
+
+<div class="footer">
+  CASH STORE © 2026 • ULTRA TECH
+</div>
+
+</div>
+
+<script>
+function verificarKey(){
+  const keyDigitada = document.getElementById("keyInput").value;
+  if(keyDigitada === "CLIENTE=092_A-20983-zzAr5"){
+    login.classList.add("hidden");
+    system.classList.remove("hidden");
+  } else alert("KEY inválida!");
+}
+
+function gerarSensi(){
+  const loader = document.getElementById("loader");
+  const resultado = document.getElementById("resultado");
+  loader.style.display = "block";
+  resultado.classList.add("hidden");
+
+  setTimeout(()=>{
+    loader.style.display = "none";
+    const modelo = document.getElementById("modelo").value || "UNKNOWN DEVICE";
+    const dedos = document.getElementById("dedos").value;
+    const hs = document.getElementById("hs").value;
+
+    const r = (min,max)=>Math.floor(Math.random()*(max-min)+min);
+
+    resultado.innerHTML =
+`[ ACCESS GRANTED ]
+
+DEVICE :: ${modelo}
+MODE :: ${dedos}
+TARGET :: ${hs}
+
+>>> SENSI DATA <<<
+GERAL :: ${r(130,160)}%
+RED DOT :: ${r(90,110)}%
+2X :: ${r(80,100)}%
+4X :: ${r(70,90)}%
+AWM :: ${r(50,70)}%
+
+STATUS :: STABLE / BALANCED / CLEAN`;
+
+    resultado.classList.remove("hidden");
+  },1500);
+}
+</script>
+</body>
+</html>
